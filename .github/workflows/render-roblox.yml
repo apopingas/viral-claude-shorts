@@ -1,0 +1,168 @@
+# Render del estilo roblox-style (Blender) en GitHub Actions.
+#
+# Uso: pestaña Actions -> "Render Roblox (Blender)" -> Run workflow
+#   - topic: carpeta en videos/, ej. roblox-demo  o  mi-tema
+#   - mode:  draft  (540x960, rápido, para revisar por numero de escena)
+#            final  (1080x1920; primero hace el draft y luego el final,
+#                    porque el proyecto exige aprobar el draft antes)
+#
+# El resultado se descarga como artefacto de la corrida
+# (Actions -> la corrida -> Artifacts): draft.mp4 / final.mp4 + report.md.
+# En repos publicos los minutos de runners estandar son gratis.
+#
+# En casa, con la GTX 1050, el mismo render va mucho mas rapido en local:
+#   node core/render.ts videos/<tema> --draft        (revisar)
+#   node core/render.ts videos/<tema> --approved     (final)
+# Blender se busca solo (4.2+); si no, BLENDER=/ruta/blender.
+
+name: Render Roblox (Blender)
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Carpeta del video en videos/ (ej. roblox-demo)"
+        required: true
+        type: string
+      mode:
+        description: "draft = revision rapida | final = draft + final 1080x1920"
+        required: true
+        type: choice
+        options:
+          - draft
+          - final
+        default: draft
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-${{ inputs.topic }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      BLENDER: ${{ runner.temp }}/blender/blender
+      ROBLOX_JOBS: "4"
+      TOPIC: ${{ inputs.topic }}
+      MODE: ${{ inputs.mode }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validar el tema
+        run: |
+          set -euo pipefail
+          if ! [[ "$TOPIC" =~ ^[A-Za-z0-9_-]+$ ]]; then
+            echo "::error::topic invalido: $TOPIC (usa solo letras, numeros, - y _)"
+            exit 1
+          fi
+          if [ ! -f "videos/$TOPIC/scenes.json" ]; then
+            echo "::error::No existe videos/$TOPIC/scenes.json. Sube la carpeta del video (scenes.json, world_roblox.py, visuals_roblox.py${TOPIC:+ y el audio}) al repo."
+            exit 1
+          fi
+          if ! grep -q '"roblox-style"' "videos/$TOPIC/scenes.json"; then
+            echo "::error::videos/$TOPIC no es de estilo roblox-style (revisa el campo \"style\" en scenes.json)."
+            exit 1
+          fi
+          ls -la "videos/$TOPIC"
+
+      - name: Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Librerias del sistema para Blender headless
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq \
+            xz-utils ffmpeg \
+            libegl1 libgl1 libglx-mesa0 libegl-mesa0 \
+            libatk-bridge2.0-0 libatk1.0-0 libcups2 libdrm2 libxkbcommon0 \
+            libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 \
+            libasound2t64 libpango-1.0-0 libcairo2 libnss3 \
+            libxi6 libxrender1 libx11-6 libxext6 2>/dev/null || \
+          sudo apt-get install -y -qq \
+            xz-utils ffmpeg \
+            libegl1 libgl1 libglx-mesa0 libegl-mesa0 \
+            libatk-bridge2.0-0 libatk1.0-0 libcups2 libdrm2 libxkbcommon0 \
+            libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 \
+            libasound2 libpango-1.0-0 libcairo2 libnss3 \
+            libxi6 libxrender1 libx11-6 libxext6
+          ffmpeg -version | head -1
+
+      - name: Blender 4.2.3 (con cache)
+        uses: actions/cache@v4
+        id: blender-cache
+        with:
+          path: ${{ runner.temp }}/blender
+          key: blender-4.2.3-linux-x64-v1
+
+      - name: Descargar Blender si falta
+        if: steps.blender-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p "$(dirname "$BLENDER")"
+          curl -fL -o /tmp/blender.tar.xz \
+            https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz
+          tar xf /tmp/blender.tar.xz -C "$(dirname "$BLENDER")"
+          mv "$(dirname "$BLENDER")/blender-4.2.3-linux-x64"/* "$(dirname "$BLENDER")/"
+          rmdir "$(dirname "$BLENDER")/blender-4.2.3-linux-x64"
+          rm -f /tmp/blender.tar.xz
+          "$BLENDER" --version | head -1
+
+      - name: Cache de escenas ya renderizadas
+        uses: actions/cache@v4
+        with:
+          path: videos/${{ inputs.topic }}/render
+          key: "roblox-render-${{ inputs.topic }}-${{ hashFiles(format('videos/{0}/scenes.json', inputs.topic), format('videos/{0}/visuals_roblox.py', inputs.topic), format('videos/{0}/world_roblox.py', inputs.topic), 'styles/roblox-style/engine/*.py') }}"
+          restore-keys: |
+            roblox-render-${{ inputs.topic }}-
+
+      - name: "Dependencias Node (solo raiz)"
+        run: npm ci --ignore-scripts
+
+      - name: Transcribir audio si falta words.json
+        run: |
+          set -euo pipefail
+          if [ ! -f "videos/$TOPIC/words.json" ]; then
+            AUDIO=$(ls videos/$TOPIC/audio.wav videos/$TOPIC/audio.mp3 videos/$TOPIC/audio.m4a 2>/dev/null | head -1 || true)
+            if [ -n "$AUDIO" ]; then
+              python3 -m venv .venv
+              .venv/bin/pip install -q faster-whisper
+              .venv/bin/python core/transcribe.py "videos/$TOPIC"
+            else
+              echo "Sin audio ni words.json: se renderiza sin voz (el ejemplo roblox-demo es asi)."
+            fi
+          fi
+
+      - name: Storyboard (control rapido antes de renderizar)
+        run: node core/storyboard.ts "videos/$TOPIC"
+
+      - name: Render draft (revision)
+        if: inputs.mode == 'draft'
+        run: node core/render.ts "videos/$TOPIC" --draft
+
+      - name: Render final (draft aprobado en el mismo job + final)
+        if: inputs.mode == 'final'
+        run: |
+          set -euo pipefail
+          node core/render.ts "videos/$TOPIC" --draft
+          node core/render.ts "videos/$TOPIC" --approved
+
+      - name: Subir video como artefacto
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.topic }}-${{ inputs.mode }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            videos/${{ inputs.topic }}/draft.mp4
+            videos/${{ inputs.topic }}/final.mp4
+            videos/${{ inputs.topic }}/report.md
+            videos/${{ inputs.topic }}/storyboard.png
+            videos/${{ inputs.topic }}/storyboard.md
