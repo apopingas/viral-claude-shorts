@@ -1,0 +1,63 @@
+{
+ "duration": 64.914,
+ "phrases": [
+  {
+   "n": 1,
+   "t0": 57.52,
+   "t1": 59.98,
+   "from": 0,
+   "to": 11,
+   "text": "avanzar nada, y el suelo se me acabó delante de la puerta.",
+   "question": false
+  },
+  {
+   "n": 2,
+   "t0": 59.98,
+   "t1": 59.98,
+   "from": 12,
+   "to": 16,
+   "text": "Me quedé colgando del aire,",
+   "question": false
+  },
+  {
+   "n": 3,
+   "t0": 60.68,
+   "t1": 62.86,
+   "from": 17,
+   "to": 22,
+   "text": "mi madre ya sabe dónde encontrarme,",
+   "question": false
+  },
+  {
+   "n": 4,
+   "t0": 63.18,
+   "t1": 64.78,
+   "from": 23,
+   "to": 27,
+   "text": "cobrando dos bolas de helado.",
+   "question": false
+  }
+ ],
+ "pauses": [
+  {
+   "t0": 59.98,
+   "t1": 60.68,
+   "dur": 0.7,
+   "after": 16
+  },
+  {
+   "t0": 62.86,
+   "t1": 63.18,
+   "dur": 0.32,
+   "after": 22
+  }
+ ],
+ "numbers": [
+  {
+   "i": 24,
+   "w": "dos",
+   "t0": 63.68
+  }
+ ],
+ "words": 28
+}

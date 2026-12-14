@@ -1,0 +1,240 @@
+{
+ "style": "roblox-style",
+ "fps": 24,
+ "format": "9:16",
+ "notes": "Si corres, el suelo se acorta: un niño corre a la escuela, el suelo se acaba y queda colgando; el giro: correr lleva al pueblo vecino, comiendo helado.",
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "question",
+   "from": 0,
+   "title": "Si corres, el suelo se acorta",
+   "highlight": "suelo",
+   "mood": "curious",
+   "transition": "cut",
+   "visual": "plaza: el niño camina y al oir suelo una franja de calle se encoge bajo sus pies; se asusta",
+   "keys": [
+    {
+     "id": "suelo",
+     "at": 6,
+     "t": 2.28
+    },
+    {
+     "id": "pies",
+     "at": 11,
+     "t": 3.56
+    }
+   ],
+   "t0": 0,
+   "t1": 4.961
+  },
+  {
+   "id": "cartero",
+   "type": "object",
+   "from": 12,
+   "title": "El cartero camina despacio",
+   "highlight": "cartero",
+   "mood": "calm",
+   "transition": "cut",
+   "visual": "el cartero camina lento con las cartas pegadas al pecho, mirando el suelo",
+   "keys": [
+    {
+     "id": "cartero",
+     "at": 15,
+     "t": 5.671
+    },
+    {
+     "id": "pecho",
+     "at": 23,
+     "t": 8.311
+    }
+   ],
+   "t0": 4.961,
+   "t1": 9.582
+  },
+  {
+   "id": "abuela",
+   "type": "object",
+   "from": 24,
+   "title": "Nada de perseguir gallinas",
+   "highlight": "gallinas",
+   "mood": "playful",
+   "transition": "cut",
+   "visual": "la abuela regana al nino; las gallinas corren por la plaza",
+   "keys": [
+    {
+     "id": "abuela",
+     "at": 28,
+     "t": 10.341
+    },
+    {
+     "id": "gallinas",
+     "at": 34,
+     "t": 11.869
+    }
+   ],
+   "t0": 9.582,
+   "t1": 14.19
+  },
+  {
+   "id": "foto",
+   "type": "object",
+   "from": 38,
+   "title": "Hoy era la foto de clase",
+   "highlight": "foto",
+   "mood": "curious",
+   "transition": "cut",
+   "visual": "el nino con mochila mira la escuela; se tapa la cara con las manos",
+   "keys": [
+    {
+     "id": "escuela",
+     "at": 44,
+     "t": 15.4
+    },
+    {
+     "id": "cara",
+     "at": 60,
+     "t": 19.807
+    }
+   ],
+   "t0": 14.19,
+   "t1": 21.551
+  },
+  {
+   "id": "corre",
+   "type": "process",
+   "from": 64,
+   "title": "Se encogió la calle",
+   "highlight": "encogió",
+   "mood": "energetic",
+   "transition": "cut",
+   "visual": "corre en panico, pasa la panaderia, da vueltas a la fuente y la alfombra-calle se encoge hasta acabarse ante la puerta",
+   "keys": [
+    {
+     "id": "corriendo",
+     "at": 65,
+     "t": 22.059
+    },
+    {
+     "id": "encogio",
+     "at": 70,
+     "t": 23.745
+    },
+    {
+     "id": "puerta",
+     "at": 99,
+     "t": 33.175
+    }
+   ],
+   "t0": 21.551,
+   "t1": 34.396
+  },
+  {
+   "id": "aire",
+   "type": "object",
+   "from": 100,
+   "title": "Colgando del aire",
+   "highlight": "aire",
+   "mood": "tense",
+   "transition": "cut",
+   "visual": "queda colgando del aire junto al borde, brazos arriba, mira abajo con miedo",
+   "keys": [
+    {
+     "id": "colgando",
+     "at": 102,
+     "t": 35.006
+    },
+    {
+     "id": "abajo",
+     "at": 114,
+     "t": 38.706
+    }
+   ],
+   "t0": 34.396,
+   "t1": 40.061
+  },
+  {
+   "id": "fotografo",
+   "type": "object",
+   "from": 115,
+   "title": "El suelo lleva al pueblo vecino",
+   "highlight": "vecino",
+   "mood": "wonder",
+   "transition": "cut",
+   "visual": "el fotografo, tranquilo con su camara, senala el pueblo vecino y la heladeria",
+   "keys": [
+    {
+     "id": "tranquilo",
+     "at": 119,
+     "t": 42.431
+    },
+    {
+     "id": "vecino",
+     "at": 134,
+     "t": 47.26
+    },
+    {
+     "id": "helado",
+     "at": 136,
+     "t": 48.168
+    }
+   ],
+   "t0": 40.061,
+   "t1": 49.509
+  },
+  {
+   "id": "vecinos",
+   "type": "object",
+   "from": 137,
+   "title": "Los vecinos comiendo helado",
+   "highlight": "helado",
+   "mood": "playful",
+   "transition": "cut",
+   "visual": "todos los vecinos perdidos comen helado, con migas y chocolate en la camisa",
+   "keys": [
+    {
+     "id": "perdidos",
+     "at": 145,
+     "t": 51.899
+    },
+    {
+     "id": "chocolate",
+     "at": 157,
+     "t": 55.931
+    }
+   ],
+   "t0": 49.509,
+   "t1": 57.247
+  },
+  {
+   "id": "final",
+   "type": "closing",
+   "from": 158,
+   "title": "Cobran dos bolas de helado",
+   "highlight": "helado",
+   "mood": "triumphant",
+   "transition": "cut",
+   "visual": "el nino corre feliz a la heladeria; su madre lo cobra con dos bolas de helado en la mano",
+   "keys": [
+    {
+     "id": "manana",
+     "at": 162,
+     "t": 58.487
+    },
+    {
+     "id": "madre",
+     "at": 169,
+     "t": 61.251
+    },
+    {
+     "id": "bolas",
+     "at": 176,
+     "t": 63.953
+    }
+   ],
+   "t0": 57.247,
+   "t1": 64.914
+  }
+ ],
+ "duration": 64.914
+}
