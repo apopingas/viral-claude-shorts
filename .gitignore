@@ -51,3 +51,4 @@ videos/*/drafts/
 .DS_Store
 
 .tools/
+.ghconfig/
