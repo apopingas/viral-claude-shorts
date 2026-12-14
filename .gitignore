@@ -49,3 +49,5 @@ videos/*/final.mp4
 videos/*/draft.mp4
 videos/*/drafts/
 .DS_Store
+
+.tools/

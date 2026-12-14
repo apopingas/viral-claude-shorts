@@ -45,7 +45,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 330
     env:
-      BLENDER: ${{ runner.temp }}/blender/blender
+      BLENDER: ${{ github.workspace }}/.tools/blender/blender
       ROBLOX_JOBS: "4"
       TOPIC: ${{ inputs.topic }}
       MODE: ${{ inputs.mode }}
@@ -98,7 +98,7 @@ jobs:
         uses: actions/cache@v4
         id: blender-cache
         with:
-          path: ${{ runner.temp }}/blender
+          path: ${{ github.workspace }}/.tools/blender
           key: blender-4.2.3-linux-x64-v1
 
       - name: Descargar Blender si falta
