@@ -35,6 +35,7 @@ Con tu GPU, EEVEE renderiza en minutos y ves el resultado al instante:
 4. Por video (audio en `videos/<tema>/audio.wav`):
    ```bash
    node core/render.ts videos/<tema> --draft     # borrador 540x960 para revisar por numero de escena
+   node core/render.ts videos/<tema> --draft --720   # el mismo borrador a 720x1280 (mas nitido, ~2x mas lento)
    node core/render.ts videos/<tema> --approved  # final 1080x1920, solo tras aprobar el draft
    ```
    Si Blender no se encuentra solo, indica la ruta completa:

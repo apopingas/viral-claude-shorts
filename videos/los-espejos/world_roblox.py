@@ -20,7 +20,7 @@ character('cartero', skin='#e8b48c', hair=('flat', '#5c3b28'),
 
 # --- cosas ----------------------------------------------------------------
 @prop('espejo')
-def espejo(g, h=2.3, w=1.05, **o):
+def espejo(g, h=2.3, w=1.5, **o):
     """Un espejo de cuerpo entero: marco abierto, para que se vea a quien esta detras."""
     wood = mat('#8a5a38', 0.7, noise=0.1, scale=3)
     for x in (-w / 2, w / 2):

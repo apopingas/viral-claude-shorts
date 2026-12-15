@@ -1,2 +1,3 @@
-Pon aqui los MP3 de ElevenLabs: linea01.mp3, linea02.mp3, ... linea10.mp3
-Luego: python3 tools/join-lines.py videos/los-espejos
+Un solo MP3 tambien vale: dejalo como videos/<tema>/audio.mp3
+y alinea las palabras exactas con: python3 tools/align-lines.py videos/<tema> (necesita .venv con faster-whisper)
+o varios MP3, uno por linea, con: python3 tools/join-lines.py videos/<tema>
