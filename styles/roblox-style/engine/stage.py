@@ -235,17 +235,29 @@ class World:
                 groups.append(dict(text=shown, last=shown, n=1, t0=w['t0'], t1=w['t1'], hot=plain(w['w']) in strong))
             groups[-1]['stop'] = w['w'][-1] in '.,;:…?!»'
         dark, white, hot = mat('#14101c', glow=1.0), mat('#ffffff', glow=1.0), mat('#ffd928', glow=1.0)
+        made = []
         for i, g in enumerate(groups):
             nxt = groups[i + 1]['t0'] if i + 1 < len(groups) else 99
             rig = empty('caption', self.cam_o)
             face = text(g['text'], hot if g['hot'] else white, rig, rot=(0, 0, 0), size=1.0)
-            edge = text(g['text'], dark, rig, (0, -0.035, -0.0004), (0, 0, 0), 1.0, outline=0.062)
+            bpy.context.view_layer.update()
+            if face.dimensions.x > 5.6 and ' ' in g['text']:        # two lines: the letters keep their size
+                ws = g['text'].split()
+                cut = min(range(1, len(ws)), key=lambda k: abs(len(' '.join(ws[:k])) - len(' '.join(ws[k:]))))
+                bpy.data.objects.remove(face, do_unlink=True)
+                face = text(' '.join(ws[:cut]) + '\n' + ' '.join(ws[cut:]), hot if g['hot'] else white, rig, rot=(0, 0, 0), size=1.0)
+                bpy.context.view_layer.update()
+            made.append((g, nxt, rig, face))
+        # one letter size for the whole scene: before, every caption shrank to fit and the text jumped
+        widest = max([face.dimensions.x for _, _, _, face in made] or [1.0])
+        size = min(128, 780 / max(0.2, widest))
+        for g, nxt, rig, face in made:
+            edge = text(face.data.body, dark, rig, (0, 0, -0.0004), (0, 0, 0), 1.0, outline=0.05)
             bpy.context.view_layer.update()
             for o in (face, edge):
                 o.visible_shadow = False
                 o.visible_diffuse = o.visible_glossy = False
-            width = max(0.2, face.dimensions.x)
-            self.caps.append((max(0, g['t0'] - 0.03), min(nxt - 0.03, g['t1'] + 0.35), rig, min(128, 860 / width)))
+            self.caps.append((max(0, g['t0'] - 0.03), min(nxt - 0.03, g['t1'] + 0.35), rig, size))
 
     def _captions(self, t, s):
         d, lens, y = 0.1, self.cam_o.data.lens, CAPTION_Y.get(s['size'], 1370)
