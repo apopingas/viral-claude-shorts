@@ -1,0 +1,16 @@
+{
+ "language": "es",
+ "gap": 0.4,
+ "lines": [
+  { "id": "hook",    "text": "En este pueblo los espejos llegan cinco minutos tarde." },
+  { "id": "regla",   "text": "No copian lo que haces: copian lo que vas a hacer cinco minutos después." },
+  { "id": "prueba",  "text": "Lo probé al levantarme. Levanté la mano... y el espejo siguió dormido." },
+  { "id": "tarde",   "text": "Cinco minutos después, mi reflejo levantó la mano. Yo ya estaba desayunando." },
+  { "id": "abuela",  "text": "Mi abuela lo sabía. Se sienta delante del espejo sin peinarse, y su reflejo ya está peinado." },
+  { "id": "chaqueta","text": "Luego empezó lo raro. Un martes, mi reflejo apareció con una chaqueta que yo todavía no tenía." },
+  { "id": "aviso",   "text": "A las nueve y cinco, el reflejo se giró hacia la puerta y abrió los ojos como platos." },
+  { "id": "golpes",  "text": "Cinco minutos después, alguien llamó a la puerta." },
+  { "id": "nota",    "text": "Era el cartero, con un paquete para mí: la chaqueta. Y una nota que decía: no abras." },
+  { "id": "cierre",  "text": "Desde entonces me visto cinco minutos antes de mirarme. Y nunca miro la puerta cuando el espejo me mira a mí." }
+ ]
+}

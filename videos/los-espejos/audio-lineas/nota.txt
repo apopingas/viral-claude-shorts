@@ -1,0 +1,2 @@
+Pon aqui los MP3 de ElevenLabs: linea01.mp3, linea02.mp3, ... linea10.mp3
+Luego: python3 tools/join-lines.py videos/los-espejos

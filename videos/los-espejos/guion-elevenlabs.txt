@@ -1,0 +1,33 @@
+LOS ESPEJOS — 10 líneas para ElevenLabs
+Copia SOLO el renglón de texto de cada bloque, en una generación distinta.
+Misma voz y mismos ajustes en las 10. Guarda: linea01.mp3 … linea10.mp3
+
+=== linea01 ===
+[confident] En este pueblo los espejos llegan cinco minutos tarde.
+
+=== linea02 ===
+[curious] No copian lo que haces: copian lo que vas a hacer cinco minutos después.
+
+=== linea03 ===
+[calm] Lo probé al levantarme. Levanté la mano... y el espejo siguió dormido.
+
+=== linea04 ===
+[playful] Cinco minutos después, mi reflejo levantó la mano. Yo ya estaba desayunando.
+
+=== linea05 ===
+[calm] Mi abuela lo sabía. Se sienta delante del espejo sin peinarse, y su reflejo ya está peinado.
+
+=== linea06 ===
+[curious] Luego empezó lo raro. Un martes, mi reflejo apareció con una chaqueta que yo todavía no tenía.
+
+=== linea07 ===
+[nervous] A las nueve y cinco, el reflejo se giró hacia la puerta y abrió los ojos como platos.
+
+=== linea08 ===
+[whispering] Cinco minutos después, alguien llamó a la puerta.
+
+=== linea09 ===
+[scared] Era el cartero, con un paquete para mí: la chaqueta. Y una nota que decía: no abras.
+
+=== linea10 ===
+[confident] Desde entonces me visto cinco minutos antes de mirarme. Y nunca miro la puerta cuando el espejo me mira a mí.
