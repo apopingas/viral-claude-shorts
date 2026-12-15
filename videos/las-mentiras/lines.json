@@ -1,0 +1,16 @@
+{
+ "language": "es",
+ "gap": 0.4,
+ "lines": [
+  { "id": "hook",     "text": "En este pueblo las mentiras se te caen al suelo." },
+  { "id": "regla",    "text": "No hace falta gritarlas: del bolsillo te cae una piedrita y todo el mundo oye cómo suena al caer." },
+  { "id": "panadera", "text": "La panadera dice: el pan está calentito, y le caen tres piedras en la bandeja." },
+  { "id": "hermano",  "text": "Mi hermano dice que no rompió el jarrón, y le cae una piedra del tamaño de una sandía." },
+  { "id": "ventana",  "text": "Yo nunca había soltado ni una, hasta que rompí la ventana de la vecina." },
+  { "id": "niego",    "text": "Cuando preguntó quién fue, dije: no fui yo... y se me cayó una piedrita." },
+  { "id": "gato",     "text": "Dije: fue el gato, y me salieron tantas que tuve que barrerlas antes de irme." },
+  { "id": "abuela",   "text": "Lo raro es mi abuela: nunca la oí soltar una piedra. Hasta hoy." },
+  { "id": "bien",     "text": "Hoy dijo: estoy bien, y delante de todos le cayeron piedras hasta el techo." },
+  { "id": "cierre",   "text": "Entonces las barrí, le dije: no estás bien, y no cayó ninguna. Desde ese día en mi casa no hay mentiras, solo piedritas que barremos juntos." }
+ ]
+}

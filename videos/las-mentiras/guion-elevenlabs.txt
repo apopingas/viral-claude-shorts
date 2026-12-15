@@ -1,0 +1,33 @@
+LAS MENTIRAS SE TE CAEN — 10 líneas para ElevenLabs
+Copia SOLO el renglón de texto de cada bloque, en una generación distinta.
+Misma voz y mismos ajustes en las 10. Guarda: linea01.mp3 … linea10.mp3
+
+=== linea01 ===
+[confident] En este pueblo las mentiras se te caen al suelo.
+
+=== linea02 ===
+[curious] No hace falta gritarlas: del bolsillo te cae una piedrita y todo el mundo oye cómo suena al caer.
+
+=== linea03 ===
+[playful] La panadera dice: el pan está calentito, y le caen tres piedras en la bandeja.
+
+=== linea04 ===
+[upbeat] Mi hermano dice que no rompió el jarrón, y le cae una piedra del tamaño de una sandía.
+
+=== linea05 ===
+[calm] Yo nunca había soltado ni una, hasta que rompí la ventana de la vecina.
+
+=== linea06 ===
+[nervous] Cuando preguntó quién fue, dije: no fui yo... y se me cayó una piedrita.
+
+=== linea07 ===
+[nervous] Dije: fue el gato, y me salieron tantas que tuve que barrerlas antes de irme.
+
+=== linea08 ===
+[calm] Lo raro es mi abuela: nunca la oí soltar una piedra. Hasta hoy.
+
+=== linea09 ===
+[whispering] Hoy dijo: estoy bien, y delante de todos le cayeron piedras hasta el techo.
+
+=== linea10 ===
+[confident] Entonces las barrí, le dije: no estás bien, y no cayó ninguna. Desde ese día en mi casa no hay mentiras, solo piedritas que barremos juntos.
