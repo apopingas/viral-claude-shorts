@@ -13,7 +13,7 @@ import type { Adapter, Plan, Scene, Words } from '../../core/types.ts';
 
 const HERE = import.meta.dirname, ENGINE = path.join(HERE, 'engine');
 const FONT = path.join(HERE, 'fonts', 'LilitaOne-Regular.ttf');
-const QUALITY = { draft: { width: 540, height: 960, samples: 16 }, final: { width: 1080, height: 1920, samples: 32 }, still: { width: 1080, height: 1920, samples: 16 } };
+const QUALITY = { draft: { width: 540, height: 960, samples: 16 }, draft720: { width: 720, height: 1280, samples: 20 }, final: { width: 1080, height: 1920, samples: 32 }, still: { width: 1080, height: 1920, samples: 16 } };
 type Quality = keyof typeof QUALITY;
 const sha = (s: string) => createHash('sha1').update(s).digest('hex').slice(0, 12);
 const read = (f: string) => fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '';
@@ -98,7 +98,7 @@ function run(v: string, name: string, q: Quality, p: ReturnType<typeof plan>, sc
 const ffmpeg = (args: string[], cwd?: string) => { const r = spawnSync('ffmpeg', ['-y', '-v', 'error', ...args], { encoding: 'utf8', cwd }); if (r.status !== 0) throw new Error('ffmpeg failed:\n' + r.stderr); };
 const report = (found: string[]) => { for (const c of found) console.log('  check', c); if (!found.length) console.log('  checks ok: faces visible, nobody cut off or standing inside somebody'); };
 
-async function render(v: string, q: 'draft' | 'final'): Promise<string> {
+async function render(v: string, q: 'draft' | 'draft720' | 'final'): Promise<string> {
   const p = plan(v), dir = path.join(v, 'render', q); fs.mkdirSync(dir, { recursive: true });
   const clips = p.jobs.map((j) => ({ j, print: p.print(j), out: path.join(dir, `${j.id}-${p.print(j)}.mp4`) }));
   if (q === 'final') {   // the final shows exactly what the draft showed
@@ -133,7 +133,10 @@ async function render(v: string, q: 'draft' | 'final'): Promise<string> {
   // It's drawn here, over the finished scenes: moving or adding one doesn't render the others again
   const number = clips.map((c, i) => `drawtext=fontfile=${path.basename(FONT)}:text=${i + 1}:x=20:y=20:fontsize=40:fontcolor=yellow:box=1:boxcolor=black@0.75:boxborderw=10:enable='between(n,${c.j.f0},${c.j.f0 + c.j.n - 1})'`);
   ffmpeg(['-f', 'concat', '-safe', '0', '-i', list, ...(q === 'draft' ? ['-vf', number.join(','), '-c:v', 'libx264', '-crf', '14', '-pix_fmt', 'yuv420p'] : ['-c', 'copy']), out], path.dirname(FONT));
-  if (q === 'draft') fs.writeFileSync(path.join(dir, 'seen.json'), JSON.stringify(clips.map((c) => c.print)));
+  if (q !== 'final') {   // a draft at 720 also counts as the draft the final must match
+    fs.mkdirSync(path.join(v, 'render', 'draft'), { recursive: true });
+    fs.writeFileSync(path.join(v, 'render', 'draft', 'seen.json'), JSON.stringify(clips.map((c) => c.print)));
+  }
   return out;
 }
 
@@ -153,6 +156,6 @@ const adapter: Adapter = {
     return out;
   },
   video: (v) => render(v, 'final'),
-  draft: (v) => render(v, 'draft'),
+  draft: (v) => render(v, process.env.ROBLOX_DRAFT === '720' ? 'draft720' : 'draft'),
 };
 export default adapter;

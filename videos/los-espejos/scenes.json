@@ -1,0 +1,264 @@
+{
+ "style": "roblox-style",
+ "fps": 24,
+ "format": "9:16",
+ "notes": "Los espejos de este pueblo muestran lo que harás dentro de cinco minutos. El reflejo avisa de algo que aún no ha pasado.",
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "question",
+   "from": 0,
+   "title": "Los espejos llegan tarde",
+   "highlight": "espejos",
+   "mood": "curious",
+   "transition": "cut",
+   "visual": "plaza: un espejo de cuerpo entero plantado en la calle; el nino se acerca y su reflejo no se mueve",
+   "keys": [
+    {
+     "id": "espejos",
+     "at": 4,
+     "t": 1.14
+    }
+   ],
+   "t0": 0,
+   "t1": 3.95
+  },
+  {
+   "id": "regla",
+   "type": "object",
+   "from": 9,
+   "title": "Copian lo que vas a hacer",
+   "highlight": "vas",
+   "mood": "curious",
+   "transition": "cut",
+   "visual": "el nino saluda delante del espejo; el reflejo sigue quieto, mirandole",
+   "keys": [
+    {
+     "id": "haces",
+     "at": 13,
+     "t": 5.14
+    },
+    {
+     "id": "vas",
+     "at": 17,
+     "t": 6.78
+    }
+   ],
+   "t0": 3.95,
+   "t1": 9.31
+  },
+  {
+   "id": "prueba",
+   "type": "object",
+   "from": 23,
+   "title": "Levanté la mano",
+   "highlight": "mano",
+   "mood": "playful",
+   "transition": "cut",
+   "visual": "cuarto por la manana: el nino levanta la mano; el reflejo duerme con los ojos cerrados",
+   "keys": [
+    {
+     "id": "mano",
+     "at": 29,
+     "t": 12.16
+    },
+    {
+     "id": "dormido",
+     "at": 34,
+     "t": 14.38
+    }
+   ],
+   "t0": 9.31,
+   "t1": 15.49
+  },
+  {
+   "id": "tarde",
+   "type": "object",
+   "from": 35,
+   "title": "Mi reflejo llegó tarde",
+   "highlight": "reflejo",
+   "mood": "playful",
+   "transition": "cut",
+   "visual": "el reflejo levanta la mano tarde, mientras el nino ya desayuna en la mesa",
+   "keys": [
+    {
+     "id": "reflejo",
+     "at": 39,
+     "t": 17.32
+    },
+    {
+     "id": "mano",
+     "at": 42,
+     "t": 18.3
+    }
+   ],
+   "t0": 15.49,
+   "t1": 21.37
+  },
+  {
+   "id": "abuela",
+   "type": "closing",
+   "from": 47,
+   "title": "La abuela ya lo sabía",
+   "highlight": "abuela",
+   "mood": "calm",
+   "transition": "cut",
+   "visual": "la abuela se sienta delante del espejo sin peinarse; su reflejo aparece ya peinado",
+   "keys": [
+    {
+     "id": "abuela",
+     "at": 48,
+     "t": 21.76
+    },
+    {
+     "id": "espejo",
+     "at": 55,
+     "t": 24.26
+    }
+   ],
+   "t0": 21.37,
+   "t1": 28.33
+  },
+  {
+   "id": "chaqueta",
+   "type": "object",
+   "from": 64,
+   "title": "Una chaqueta que no tenía",
+   "highlight": "chaqueta",
+   "mood": "tense",
+   "transition": "cut",
+   "visual": "el reflejo aparece con una chaqueta roja; el nino se mira la espalda y no tiene ninguna",
+   "keys": [
+    {
+     "id": "raro",
+     "at": 67,
+     "t": 29.9
+    },
+    {
+     "id": "reflejo",
+     "at": 71,
+     "t": 31.6
+    },
+    {
+     "id": "chaqueta",
+     "at": 75,
+     "t": 32.76
+    }
+   ],
+   "t0": 28.33,
+   "t1": 35.27
+  },
+  {
+   "id": "aviso",
+   "type": "object",
+   "from": 81,
+   "title": "El reflejo miró la puerta",
+   "highlight": "puerta",
+   "mood": "tense",
+   "transition": "cut",
+   "visual": "el reflejo se gira hacia la puerta y abre los ojos; el nino sigue de espaldas al espejo",
+   "keys": [
+    {
+     "id": "nueve",
+     "at": 83,
+     "t": 36
+    },
+    {
+     "id": "giro",
+     "at": 89,
+     "t": 37.88
+    },
+    {
+     "id": "ojos",
+     "at": 96,
+     "t": 39.34
+    }
+   ],
+   "t0": 35.27,
+   "t1": 41.35
+  },
+  {
+   "id": "golpes",
+   "type": "object",
+   "from": 99,
+   "title": "Alguien llamó a la puerta",
+   "highlight": "alguien",
+   "mood": "tense",
+   "transition": "cut",
+   "visual": "plano de la puerta del cuarto; tres golpes y la camara se sacude; el nino se acerca",
+   "keys": [
+    {
+     "id": "alguien",
+     "at": 102,
+     "t": 43.22
+    },
+    {
+     "id": "puerta",
+     "at": 106,
+     "t": 44.12
+    }
+   ],
+   "t0": 41.35,
+   "t1": 44.93
+  },
+  {
+   "id": "nota",
+   "type": "object",
+   "from": 107,
+   "title": "La nota decía: no abras",
+   "highlight": "nota",
+   "mood": "dark",
+   "transition": "cut",
+   "visual": "el cartero con un paquete que lleva la chaqueta; el nino lee una nota pequena",
+   "keys": [
+    {
+     "id": "cartero",
+     "at": 109,
+     "t": 45.82
+    },
+    {
+     "id": "paquete",
+     "at": 112,
+     "t": 46.96
+    },
+    {
+     "id": "nota",
+     "at": 119,
+     "t": 49.68
+    }
+   ],
+   "t0": 44.93,
+   "t1": 52.35
+  },
+  {
+   "id": "cierre",
+   "type": "closing",
+   "from": 124,
+   "title": "Me visto cinco minutos antes",
+   "highlight": "cinco",
+   "mood": "triumphant",
+   "transition": "cut",
+   "visual": "el nino ya vestido con la chaqueta delante del espejo; el reflejo mira la puerta y el nino no",
+   "keys": [
+    {
+     "id": "visto",
+     "at": 127,
+     "t": 53.88
+    },
+    {
+     "id": "puerta",
+     "at": 137,
+     "t": 57.46
+    },
+    {
+     "id": "espejo",
+     "at": 140,
+     "t": 58.16
+    }
+   ],
+   "t0": 52.35,
+   "t1": 59.14
+  }
+ ],
+ "duration": 59.14
+}

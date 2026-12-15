@@ -1,0 +1,72 @@
+[
+ {
+  "id": "hook",
+  "text": "En este pueblo los espejos llegan cinco minutos tarde.",
+  "t0": 0.0,
+  "t1": 3.22,
+  "words": 9
+ },
+ {
+  "id": "regla",
+  "text": "No copian lo que haces: copian lo que vas a hacer cinco minutos después.",
+  "t0": 4.2,
+  "t1": 8.5,
+  "words": 14
+ },
+ {
+  "id": "prueba",
+  "text": "Lo probé al levantarme. Levanté la mano... y el espejo siguió dormido.",
+  "t0": 9.56,
+  "t1": 14.82,
+  "words": 12
+ },
+ {
+  "id": "tarde",
+  "text": "Cinco minutos después, mi reflejo levantó la mano. Yo ya estaba desayunando.",
+  "t0": 15.74,
+  "t1": 20.46,
+  "words": 12
+ },
+ {
+  "id": "abuela",
+  "text": "Mi abuela lo sabía. Se sienta delante del espejo sin peinarse, y su reflejo ya está peinado.",
+  "t0": 21.62,
+  "t1": 27.78,
+  "words": 17
+ },
+ {
+  "id": "chaqueta",
+  "text": "Luego empezó lo raro. Un martes, mi reflejo apareció con una chaqueta que yo todavía no tenía.",
+  "t0": 28.58,
+  "t1": 34.54,
+  "words": 17
+ },
+ {
+  "id": "aviso",
+  "text": "A las nueve y cinco, el reflejo se giró hacia la puerta y abrió los ojos como platos.",
+  "t0": 35.52,
+  "t1": 40.46,
+  "words": 18
+ },
+ {
+  "id": "golpes",
+  "text": "Cinco minutos después, alguien llamó a la puerta.",
+  "t0": 41.6,
+  "t1": 44.42,
+  "words": 8
+ },
+ {
+  "id": "nota",
+  "text": "Era el cartero, con un paquete para mí: la chaqueta. Y una nota que decía: no abras.",
+  "t0": 45.18,
+  "t1": 51.62,
+  "words": 17
+ },
+ {
+  "id": "cierre",
+  "text": "Desde entonces me visto cinco minutos antes de mirarme. Y nunca miro la puerta cuando el espejo me mira a mí.",
+  "t0": 52.6,
+  "t1": 59.14,
+  "words": 21
+ }
+]
