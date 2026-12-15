@@ -13,7 +13,7 @@ import type { Adapter, Plan, Scene, Words } from '../../core/types.ts';
 
 const HERE = import.meta.dirname, ENGINE = path.join(HERE, 'engine');
 const FONT = path.join(HERE, 'fonts', 'LilitaOne-Regular.ttf');
-const QUALITY = { draft: { width: 540, height: 960, samples: 8 }, final: { width: 1080, height: 1920, samples: 32 }, still: { width: 1080, height: 1920, samples: 12 } };
+const QUALITY = { draft: { width: 540, height: 960, samples: 16 }, final: { width: 1080, height: 1920, samples: 32 }, still: { width: 1080, height: 1920, samples: 16 } };
 type Quality = keyof typeof QUALITY;
 const sha = (s: string) => createHash('sha1').update(s).digest('hex').slice(0, 12);
 const read = (f: string) => fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '';

@@ -264,7 +264,7 @@ def text(body, m, parent=None, at=(0, 0, 0), rot=(90, 0, 0), size=0.3, depth=0.0
     cu.body, cu.size = body, size
     cu.align_x, cu.align_y = 'CENTER', 'CENTER'
     cu.extrude, cu.offset = depth, outline
-    cu.resolution_u = 5
+    cu.resolution_u = 14                          # smooth letter outlines: at caption size, 5 showed polygon edges
     path = font or _font.get('path')
     if path:
         cu.font = bpy.data.fonts.load(path, check_existing=True)

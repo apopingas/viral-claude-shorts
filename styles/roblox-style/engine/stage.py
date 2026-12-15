@@ -252,7 +252,8 @@ class World:
         widest = max([face.dimensions.x for _, _, _, face in made] or [1.0])
         size = min(128, 780 / max(0.2, widest))
         for g, nxt, rig, face in made:
-            edge = text(face.data.body, dark, rig, (0, 0, -0.0004), (0, 0, 0), 1.0, outline=0.05)
+            edge = text(face.data.body, dark, rig, (0, 0, -0.0006), (0, 0, 0), 1.0)   # a clean rim: a slightly bigger copy behind
+            edge.scale = (1.075, 1.075, 1)
             bpy.context.view_layer.update()
             for o in (face, edge):
                 o.visible_shadow = False
