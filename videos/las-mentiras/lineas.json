@@ -1,0 +1,72 @@
+[
+ {
+  "id": "hook",
+  "text": "En este pueblo las mentiras se te caen al suelo.",
+  "t0": 0.0,
+  "t1": 2.78,
+  "words": 10
+ },
+ {
+  "id": "regla",
+  "text": "No hace falta gritarlas: del bolsillo te cae una piedrita y todo el mundo oye cómo suena al caer.",
+  "t0": 3.44,
+  "t1": 9.32,
+  "words": 19
+ },
+ {
+  "id": "panadera",
+  "text": "La panadera dice: el pan está calentito, y le caen tres piedras en la bandeja.",
+  "t0": 9.92,
+  "t1": 14.64,
+  "words": 15
+ },
+ {
+  "id": "hermano",
+  "text": "Mi hermano dice que no rompió el jarrón, y le cae una piedra del tamaño de una sandía.",
+  "t0": 15.3,
+  "t1": 19.82,
+  "words": 18
+ },
+ {
+  "id": "ventana",
+  "text": "Yo nunca había soltado ni una, hasta que rompí la ventana de la vecina.",
+  "t0": 20.54,
+  "t1": 24.78,
+  "words": 14
+ },
+ {
+  "id": "niego",
+  "text": "Cuando preguntó quién fue, dije: no fui yo... y se me cayó una piedrita.",
+  "t0": 24.78,
+  "t1": 29.66,
+  "words": 14
+ },
+ {
+  "id": "gato",
+  "text": "Dije: fue el gato, y me salieron tantas que tuve que barrerlas antes de irme.",
+  "t0": 29.66,
+  "t1": 34.76,
+  "words": 15
+ },
+ {
+  "id": "abuela",
+  "text": "Lo raro es mi abuela: nunca la oí soltar una piedra. Hasta hoy.",
+  "t0": 35.34,
+  "t1": 39.64,
+  "words": 13
+ },
+ {
+  "id": "bien",
+  "text": "Hoy dijo: estoy bien, y delante de todos le cayeron piedras hasta el techo.",
+  "t0": 40.18,
+  "t1": 45.08,
+  "words": 14
+ },
+ {
+  "id": "cierre",
+  "text": "Entonces las barrí, le dije: no estás bien, y no cayó ninguna. Desde ese día en mi casa no hay mentiras, solo piedritas que barremos juntos.",
+  "t0": 45.6,
+  "t1": 54.88,
+  "words": 26
+ }
+]

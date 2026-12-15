@@ -1,0 +1,334 @@
+{
+ "style": "roblox-style",
+ "fps": 24,
+ "format": "9:16",
+ "notes": "En este pueblo las mentiras se te caen al suelo. Las piedritas avisan de quien necesita que lo escuchen.",
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "question",
+   "title": "Las mentiras se caen",
+   "highlight": "mentiras",
+   "mood": "curious",
+   "visual": "calle del pueblo: el nino camina y le caen piedritas del bolsillo al suelo",
+   "keys": [
+    {
+     "id": "mentiras",
+     "at": 4,
+     "t": 1.02
+    },
+    {
+     "id": "caen",
+     "at": 7,
+     "sfx": "thump",
+     "t": 1.9
+    }
+   ],
+   "from": 0,
+   "transition": "cut",
+   "t0": 0,
+   "t1": 3.19
+  },
+  {
+   "id": "regla",
+   "type": "object",
+   "title": "Del bolsillo te cae una piedrita",
+   "highlight": "piedrita",
+   "mood": "curious",
+   "visual": "primer plano del suelo: piedritas cayendo y botando; el nino y un vecino miran",
+   "keys": [
+    {
+     "id": "bolsillo",
+     "at": 15,
+     "t": 5.2
+    },
+    {
+     "id": "piedrita",
+     "at": 19,
+     "sfx": "tick",
+     "t": 6.14
+    },
+    {
+     "id": "caer",
+     "at": 28,
+     "t": 8.94
+    }
+   ],
+   "from": 10,
+   "transition": "cut",
+   "t0": 3.19,
+   "t1": 9.67
+  },
+  {
+   "id": "panadera",
+   "type": "object",
+   "title": "El pan está calentito",
+   "highlight": "calentito",
+   "mood": "playful",
+   "visual": "panaderia: la panadera detras del mostrador con la bandeja de pan; tres piedras caen en la bandeja",
+   "keys": [
+    {
+     "id": "pan",
+     "at": 33,
+     "t": 11.34
+    },
+    {
+     "id": "calentito",
+     "at": 35,
+     "t": 11.74
+    },
+    {
+     "id": "piedras",
+     "at": 40,
+     "sfx": "tick",
+     "t": 13.5
+    },
+    {
+     "id": "bandeja",
+     "at": 43,
+     "sfx": "pop",
+     "t": 14.2
+    }
+   ],
+   "from": 29,
+   "transition": "cut",
+   "t0": 9.67,
+   "t1": 15.05
+  },
+  {
+   "id": "hermano",
+   "type": "object",
+   "title": "Una piedra como una sandía",
+   "highlight": "sandía",
+   "mood": "playful",
+   "visual": "sala: el hermano junto al jarron roto y una piedra gigante que le cae al lado",
+   "keys": [
+    {
+     "id": "rompió",
+     "at": 49,
+     "t": 16.28
+    },
+    {
+     "id": "jarrón",
+     "at": 51,
+     "t": 16.7
+    },
+    {
+     "id": "piedra",
+     "at": 56,
+     "sfx": "thump",
+     "t": 17.86
+    },
+    {
+     "id": "sandía",
+     "at": 61,
+     "sfx": "impact",
+     "t": 19.38
+    }
+   ],
+   "from": 44,
+   "transition": "cut",
+   "t0": 15.05,
+   "t1": 20.29
+  },
+  {
+   "id": "ventana",
+   "type": "object",
+   "title": "Nunca había soltado ni una",
+   "highlight": "nunca",
+   "mood": "calm",
+   "visual": "casa de la vecina: el nino delante de la ventana rota, con los vidrios en el suelo",
+   "keys": [
+    {
+     "id": "nunca",
+     "at": 63,
+     "t": 20.76
+    },
+    {
+     "id": "rompí",
+     "at": 70,
+     "t": 22.98
+    },
+    {
+     "id": "ventana",
+     "at": 72,
+     "t": 23.42
+    }
+   ],
+   "from": 62,
+   "transition": "cut",
+   "t0": 20.29,
+   "t1": 24.82
+  },
+  {
+   "id": "niego",
+   "type": "object",
+   "title": "No fui yo...",
+   "highlight": "fui",
+   "mood": "tense",
+   "visual": "la vecina senala al nino; el nino niega con las manos y le cae una piedrita a los pies",
+   "keys": [
+    {
+     "id": "preguntó",
+     "at": 77,
+     "t": 25.26
+    },
+    {
+     "id": "dije",
+     "at": 80,
+     "t": 26.56
+    },
+    {
+     "id": "fui",
+     "at": 82,
+     "t": 27.4
+    },
+    {
+     "id": "cayó",
+     "at": 87,
+     "sfx": "tick",
+     "t": 28.66
+    }
+   ],
+   "from": 76,
+   "transition": "cut",
+   "t0": 24.82,
+   "t1": 29.7
+  },
+  {
+   "id": "gato",
+   "type": "object",
+   "title": "Fue el gato",
+   "highlight": "gato",
+   "mood": "playful",
+   "visual": "el nino barre un monton de piedras que le llega a las rodillas; un gato pasa por al lado",
+   "keys": [
+    {
+     "id": "gato",
+     "at": 93,
+     "t": 31.2
+    },
+    {
+     "id": "salieron",
+     "at": 96,
+     "sfx": "whoosh",
+     "t": 32.08
+    },
+    {
+     "id": "barrerlas",
+     "at": 101,
+     "t": 33.48
+    }
+   ],
+   "from": 90,
+   "transition": "cut",
+   "t0": 29.7,
+   "t1": 35.09
+  },
+  {
+   "id": "abuela",
+   "type": "closing",
+   "title": "Mi abuela nunca soltaba una",
+   "highlight": "abuela",
+   "mood": "calm",
+   "visual": "casa de la abuela: ella sentada en su silla, el nino la mira; ni una piedra en el suelo",
+   "keys": [
+    {
+     "id": "raro",
+     "at": 106,
+     "t": 35.54
+    },
+    {
+     "id": "abuela",
+     "at": 109,
+     "t": 36.08
+    },
+    {
+     "id": "piedra",
+     "at": 113,
+     "t": 37.74
+    },
+    {
+     "id": "hoy",
+     "at": 116,
+     "t": 39
+    }
+   ],
+   "from": 105,
+   "transition": "cut",
+   "t0": 35.09,
+   "t1": 39.93
+  },
+  {
+   "id": "bien",
+   "type": "object",
+   "title": "Estoy bien",
+   "highlight": "bien",
+   "mood": "tense",
+   "visual": "la abuela cabizbaja en la silla y una montana de piedras que le sube hasta el techo",
+   "keys": [
+    {
+     "id": "dijo",
+     "at": 119,
+     "t": 40.42
+    },
+    {
+     "id": "bien",
+     "at": 121,
+     "t": 41.38
+    },
+    {
+     "id": "cayeron",
+     "at": 127,
+     "sfx": "riser",
+     "t": 43.52
+    }
+   ],
+   "from": 118,
+   "transition": "cut",
+   "t0": 39.93,
+   "t1": 45.35
+  },
+  {
+   "id": "cierre",
+   "type": "closing",
+   "title": "No estás bien",
+   "highlight": "bien",
+   "mood": "triumphant",
+   "visual": "el nino barre las piedras de la abuela; los dos con escobas, sonriendo, y el suelo limpio",
+   "keys": [
+    {
+     "id": "barrí",
+     "at": 134,
+     "t": 46.16
+    },
+    {
+     "id": "bien",
+     "at": 139,
+     "t": 47.96
+    },
+    {
+     "id": "ninguna",
+     "at": 143,
+     "sfx": "shimmer",
+     "t": 49.38
+    },
+    {
+     "id": "piedritas",
+     "at": 154,
+     "t": 53.38
+    },
+    {
+     "id": "juntos",
+     "at": 157,
+     "t": 54.5
+    }
+   ],
+   "from": 132,
+   "transition": "cut",
+   "t0": 45.35,
+   "t1": 54.88
+  }
+ ],
+ "duration": 54.88
+}
