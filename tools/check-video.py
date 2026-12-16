@@ -89,6 +89,12 @@ def main():
         for t in re.findall(r"\.cam\(\s*([0-9.]+)", body):
             if float(t) >= dur:
                 bad.append('escena %s: camara en %.2f s, despues del final (%.2f s)' % (sc['id'], float(t), dur))
+        # una camara no puede encuadrar el objeto de un prop: quiere un actor o una posicion (x, y, alto) o una funcion
+        propvars = set(re.findall(r"^\s*(\w+)\s*=\s*(?:w\.)?prop\(", body, re.M)) | set(re.findall(r"^\s*(\w+)\s*=\s*make\(", body, re.M))
+        for call in re.findall(r"\.cam\((.*?)\)\s*\n(?=\s*\w|\s*#|\s*$)", body, re.S):
+            for v in propvars:
+                if re.search(r"(?<![\w.'])" + v + r"\b(?!\s*\.)", call):
+                    bad.append('escena %s: la camara encuadra %r, que es un prop: usa una posicion (x, y, alto) o una funcion' % (sc['id'], v))
         for t in re.findall(r"\.(?:wave|jump|scare|shrug|cheer|point|facepalm|fall|think)\(\s*([0-9.]+)", body):
             if float(t) >= dur:
                 bad.append('escena %s: gesto en %.2f s, despues del final (%.2f s)' % (sc['id'], float(t), dur))

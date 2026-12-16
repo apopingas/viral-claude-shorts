@@ -7,8 +7,8 @@ def lluvia(w, at, t, n=7, spread=0.8, size=0.17, speed=2.2):
     r = rng('lluvia', w.scene['id'], at)
     g = empty('lluvia', at=(at[0], at[1], 0))
     for i in range(n):
-        s = size * r.uniform(0.8, 1.2)
-        o = w.prop('piedrita', (0, 0, 0), scale=s, tone=i % 3)
+        s = r.uniform(0.85, 1.15)
+        o = w.prop('piedrita', (0, 0, 0), tone=i % 3, s=size * s)
         o.parent = g
         x, y = (r.random() - 0.5) * spread, (r.random() - 0.5) * spread * 0.7
         h = at[2] if len(at) > 2 else 2.4
@@ -35,7 +35,7 @@ def lluvia(w, at, t, n=7, spread=0.8, size=0.17, speed=2.2):
 def hook(w):
     w.place('calle')
     m_k, c_k = w.K('mentiras'), w.K('caen')
-    n = w.actor('nino', (-2.9, -0.3), 40, 'calm')
+    n = w.actor('nino', (-2.4, -0.3), 40, 'calm')
     n.walk((0.0, -0.3), 0.0, c_k + 0.2, yaw=25)
     n.face('worried', m_k + 0.2)
     n.look(0.25, -0.35, m_k + 0.3)
@@ -104,16 +104,16 @@ def hermano(w):
     h.scare(p_k + 0.1, 1.0)
     h.face('scared', s_k)
     w.prop('jarron-roto', (0.55, 1.75, 0.0))
-    pe = w.prop('pedrusco', (0.95, 1.25, 6.0), scale=1.35)
+    pe = w.prop('pedrusco', (0.95, 1.25, 3.4), scale=1.7)
 
     def cae(t):
-        u = t - (p_k - 0.55)
+        h, fall = 3.4, 0.62
+        u = t - (p_k - fall)
         if u < 0:
-            pe.location = (0.95, 1.25, 6.0)
+            pe.location = (0.95, 1.25, h)
             return
-        fall = 0.55
         if u < fall:
-            pe.location = (0.95, 1.25, 6.0 - 0.5 * 13.0 * u * u)
+            pe.location = (0.95, 1.25, h - 0.5 * (2 * h / fall ** 2) * u * u)
         else:
             q = u - fall
             pe.location = (0.95, 1.25, abs(math.sin(q * 10)) * math.exp(-q * 6) * 0.14)
@@ -124,7 +124,7 @@ def hermano(w):
     w.cam(0, [h, (0.75, 1.5, 1.0)], 'full', az=6)
     w.cam(j_k - 0.2, [(0.3, 1.6, 0.7)], 'medium', az=-4)
     w.cam(p_k - 0.5, [(0.75, 1.45, 0.95)], 'close', az=4, push=0.1)
-    w.cam(s_k - 1.0, [h, pe], 'full', az=0, push=0.12)
+    w.cam(s_k - 1.0, [h, (0.95, 1.25, 1.0)], 'full', az=0, push=0.12)
 
 
 @scene('ventana')
@@ -138,9 +138,9 @@ def ventana(w):
     n.face('sad', v_k)
     n.look(0.4, 0.3, v_k - 0.2)
     n.pose(v_k - 0.3, 1.4, nod=16, sh_l=8, sh_r=8, lean=4)
-    w.cam(0, [n, (1.28, 4.4, 2.1)], 'full', az=4)
+    w.cam(0, [n, (1.28, 4.4, 1.7)], 'full', az=4)
     w.cam(r_k - 0.2, n, 'medium', az=12)
-    w.cam(v_k - 0.9, [n, (1.28, 4.4, 2.3)], 'medium', az=-6, push=0.1)
+    w.cam(v_k - 0.9, [n, (1.28, 4.4, 1.9)], 'full', az=-6, push=0.1)
 
 
 @scene('niego')
@@ -196,10 +196,10 @@ def gato(w):
         e.location = (1.1 + 0.16 * k, 2.2, 0.0)
         e.rotation_euler.z = math.radians(-28 + 38 * k)
     w.animate(barre)
-    w.cam(0, [n, g, (0.1, 2.2, 0.7)], 'full', az=4)
-    w.cam(g_k - 0.4, g, 'close', az=0, push=0.12)
-    w.cam(s_k - 0.2, [n, m], 'full', az=-6, push=0.12)
-    w.cam(b_k - 0.3, [n, e, m], 'full', az=10, push=0.1)
+    w.cam(0, [n, (-1.2, 2.2, 0.7)], 'full', az=4)
+    w.cam(g_k - 0.4, lambda t: (g.location.x, g.location.y, 0.55), 'close', az=0, push=0.12)
+    w.cam(s_k - 0.2, [n, lambda t: (0.25, 2.2, 0.6 + 0.95 * clamp((t - (s_k - 0.1)) / 1.0))], 'full', az=-6, push=0.12)
+    w.cam(b_k - 0.3, [n, (0.35, 2.2, 0.85)], 'full', az=10, push=0.1)
 
 
 @scene('abuela')
@@ -246,7 +246,7 @@ def bien(w):
     w.shake(c_k + 1.25, 0.6)
     w.cam(0, [a, n], 'full', az=4)
     w.cam(d_k, a, 'medium', az=8)
-    w.cam(c_k - 0.4, [a, (1.15, 2.55, 1.6)], 'full', az=-4, push=0.06)
+    w.cam(c_k - 0.4, [a, lambda t: (1.15, 2.55, 0.9 + 2.1 * clamp((t - (c_k - 0.1)) / 1.25))], 'full', az=-4, push=0.06)
 
 
 @scene('cierre')
@@ -278,7 +278,7 @@ def cierre(w):
     a.sit(0, 99, 0.55)
     a.face('calm', b_k)
     a.face('happy', n_k + 0.3)
-    w.cam(0, [n, a, (0.55, 2.3, 0.7)], 'full', az=4)
+    w.cam(0, [n, a], 'full', az=4)
     w.cam(b_k - 0.2, n, 'medium', az=10)
     w.cam(n_k - 0.1, [n, a], 'full', az=-4, push=0.1)
     w.cam(p_k - 0.3, [n, a], 'medium', az=6, push=0.08)
